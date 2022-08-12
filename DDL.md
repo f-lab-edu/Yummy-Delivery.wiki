@@ -20,7 +20,6 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`user` (
   `grade_id` INT NOT NULL,
   PRIMARY KEY (`id`, `grade_id`),
   INDEX `fk_user_grade1_idx` (`grade_id` ASC) VISIBLE,
-  CONSTRAINT `fk_user_grade1`
     FOREIGN KEY (`grade_id`)
     REFERENCES `yummy-delivery`.`grade` (`id`)
     ON DELETE NO ACTION
@@ -49,7 +48,6 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`store` (
   `seller_id` INT NOT NULL,
   PRIMARY KEY (`id`, `seller_id`),
   INDEX `fk_store_seller1_idx` (`seller_id` ASC) VISIBLE,
-  CONSTRAINT `fk_store_seller1`
     FOREIGN KEY (`seller_id`)
     REFERENCES `yummy-delivery`.`seller` (`id`)
     ON DELETE NO ACTION
@@ -68,12 +66,10 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order` (
   PRIMARY KEY (`id`),
   INDEX `fk_order_user_idx` (`user_id` ASC) VISIBLE,
   INDEX `fk_order_store1_idx` (`store_id` ASC) VISIBLE,
-  CONSTRAINT `fk_order_user`
     FOREIGN KEY (`user_id`)
     REFERENCES `yummy-delivery`.`user` (`id`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
-  CONSTRAINT `fk_order_store1`
     FOREIGN KEY (`store_id`)
     REFERENCES `yummy-delivery`.`store` (`id`)
     ON DELETE NO ACTION
@@ -88,7 +84,6 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_status` (
   `order_id` INT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `fk_order_status_order1_idx` (`order_id` ASC) VISIBLE,
-  CONSTRAINT `fk_order_status_order1`
     FOREIGN KEY (`order_id`)
     REFERENCES `yummy-delivery`.`order` (`id`)
     ON DELETE NO ACTION
@@ -107,7 +102,6 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`menu` (
   `store_id` INT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `fk_menu_store1_idx` (`store_id` ASC) VISIBLE,
-  CONSTRAINT `fk_menu_store1`
     FOREIGN KEY (`store_id`)
     REFERENCES `yummy-delivery`.`store` (`id`)
     ON DELETE NO ACTION
@@ -122,12 +116,10 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_menu` (
   PRIMARY KEY (`id`, `menu_id`, `order_id`),
   INDEX `fk_order_menu_menu1_idx` (`menu_id` ASC) VISIBLE,
   INDEX `fk_order_menu_order1_idx` (`order_id` ASC) VISIBLE,
-  CONSTRAINT `fk_order_menu_menu1`
     FOREIGN KEY (`menu_id`)
     REFERENCES `yummy-delivery`.`menu` (`id`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
-  CONSTRAINT `fk_order_menu_order1`
     FOREIGN KEY (`order_id`)
     REFERENCES `yummy-delivery`.`order` (`id`)
     ON DELETE NO ACTION

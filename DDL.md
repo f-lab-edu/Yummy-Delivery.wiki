@@ -1,6 +1,6 @@
 * 등급 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`grade` (
+CREATE TABLE `yummy-delivery`.`grade` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `count` INT NOT NULL,
   `grade` VARCHAR(15) NOT NULL,
@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`grade` (
 ```
 * 사용자 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`user` (
+CREATE TABLE `yummy-delivery`.`user` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `email` VARCHAR(40) NOT NULL,
   `password` VARCHAR(100) NOT NULL,
@@ -22,22 +22,22 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`user` (
   INDEX `fk_user_grade1_idx` (`grade_id` ASC) VISIBLE,
     FOREIGN KEY (`grade_id`)
     REFERENCES `yummy-delivery`.`grade` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
 * 판매자 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`seller` (
+CREATE TABLE `yummy-delivery`.`seller` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `email` VARCHAR(40) NOT NULL,
   `password` VARCHAR(100) NOT NULL,
   `created_at` DATETIME NOT NULL,
   `updated_at` DATETIME NOT NULL,
+  `phone` VARCHAR(45) NOT NULL,
+  `name` VARCHAR(45) NOT NULL,
   PRIMARY KEY (`id`))
 ```
 * 가게 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`store` (
+CREATE TABLE `yummy-delivery`.`store` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(40) NOT NULL,
   `phone` VARCHAR(40) NOT NULL,
@@ -50,34 +50,30 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`store` (
   INDEX `fk_store_seller1_idx` (`seller_id` ASC) VISIBLE,
     FOREIGN KEY (`seller_id`)
     REFERENCES `yummy-delivery`.`seller` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
 * 주문 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order` (
+CREATE TABLE `yummy-delivery`.`order` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `pay_type` VARCHAR(40) NOT NULL,
   `total_price` INT NOT NULL,
   `address` VARCHAR(255) NOT NULL,
   `created_at` DATETIME NOT NULL,
   `user_id` INT NOT NULL,
+  `user_grade_id` INT NOT NULL,
   `store_id` INT NOT NULL,
+  `store_seller_id` INT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `fk_order_user_idx` (`user_id` ASC) VISIBLE,
   INDEX `fk_order_store1_idx` (`store_id` ASC) VISIBLE,
     FOREIGN KEY (`user_id`)
     REFERENCES `yummy-delivery`.`user` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
     FOREIGN KEY (`store_id`)
     REFERENCES `yummy-delivery`.`store` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
 * 주문 상태 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_status` (
+CREATE TABLE `yummy-delivery`.`order_status` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `status` VARCHAR(40) NOT NULL,
   `updated_at` DATETIME NOT NULL,
@@ -86,12 +82,10 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_status` (
   INDEX `fk_order_status_order1_idx` (`order_id` ASC) VISIBLE,
     FOREIGN KEY (`order_id`)
     REFERENCES `yummy-delivery`.`order` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
 * 메뉴 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`menu` (
+CREATE TABLE `yummy-delivery`.`menu` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(40) NOT NULL,
   `price` INT NOT NULL,
@@ -100,16 +94,15 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`menu` (
   `created_at` DATETIME NULL,
   `updated_at` DATETIME NULL,
   `store_id` INT NOT NULL,
+  `store_seller_id` INT NOT NULL,
   PRIMARY KEY (`id`),
   INDEX `fk_menu_store1_idx` (`store_id` ASC) VISIBLE,
     FOREIGN KEY (`store_id`)
     REFERENCES `yummy-delivery`.`store` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
 * 주문 메뉴 테이블
 ```
-CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_menu` (
+CREATE TABLE `yummy-delivery`.`order_menu` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `menu_id` INT NOT NULL,
   `order_id` INT NOT NULL,
@@ -118,10 +111,6 @@ CREATE TABLE IF NOT EXISTS `yummy-delivery`.`order_menu` (
   INDEX `fk_order_menu_order1_idx` (`order_id` ASC) VISIBLE,
     FOREIGN KEY (`menu_id`)
     REFERENCES `yummy-delivery`.`menu` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
     FOREIGN KEY (`order_id`)
     REFERENCES `yummy-delivery`.`order` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
 ```
